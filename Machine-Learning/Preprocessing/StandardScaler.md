@@ -3,6 +3,7 @@
 ## Table of Contents
 - [What is StandardScaler?](#what-is-standardscaler)
 - [Why Do We Need It?](#why-do-we-need-it)
+- [Which Data Do We Use It On?](#which-data-do-we-use-it-on)
 - [The Formula](#the-formula)
 - [Step-by-Step Example](#step-by-step-example)
 - [Python Code](#python-code)
@@ -44,6 +45,19 @@ Many machine learning algorithms calculate distances or weights between features
 - This is **not a real importance difference** — it's just a units problem.
 
 > **`StandardScaler` removes this bias by putting all features on the same scale.**
+
+---
+
+## Which Data Do We Use It On?
+
+| Data Type | Use StandardScaler? | Examples |
+|-----------|-------------------|---------|
+| ✅ Numerical (continuous) | Yes | Age, Salary, Height, Weight, Temperature |
+| ✅ Numerical (discrete) | Yes | Number of rooms, Years of experience |
+| ❌ Categorical / Text | No | Gender, Country, Color → use `OneHotEncoder` |
+| ❌ Binary (0/1 flags) | No | Is_Married, Has_Car → scaling adds no value |
+
+> **Rule of thumb:** If the column contains meaningful numbers that can be averaged — scale it. If it contains labels or categories — don't.
 
 ---
 

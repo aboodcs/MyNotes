@@ -3,6 +3,7 @@
 ## Table of Contents
 - [What is OneHotEncoder?](#what-is-onehotencoder)
 - [Why Do We Need It?](#why-do-we-need-it)
+- [Which Data Do We Use It On?](#which-data-do-we-use-it-on)
 - [Why Not Just Use Numbers (Label Encoding)?](#why-not-just-use-numbers-label-encoding)
 - [How OneHotEncoder Works](#how-onehotencoder-works)
 - [Step-by-Step Example](#step-by-step-example)
@@ -29,6 +30,21 @@ It works by creating **one new binary column** for each unique category.
 Machine learning models work with **numbers only** — they cannot process raw text like `"Red"`, `"Male"`, or `"London"`.
 
 So we need to convert those text categories into numbers before feeding them into a model.
+
+---
+
+## Which Data Do We Use It On?
+
+| Data Type | Use OneHotEncoder? | Examples |
+|-----------|-------------------|---------|
+| ✅ Nominal categories | Yes | Color, City, Country, Brand |
+| ✅ Binary categories | Yes | Gender (Male/Female), Yes/No |
+| ✅ Unordered labels | Yes | Department, Product Type |
+| ❌ Ordered categories | No | Size (S < M < L) → use `OrdinalEncoder` |
+| ❌ Numerical data | No | Age, Salary, Height → use `StandardScaler` |
+| ❌ High cardinality | Careful | 1000s of unique ZIP codes → use Target Encoding |
+
+> **Rule of thumb:** If the column contains text labels with **no natural order** — use `OneHotEncoder`.
 
 ---
 
